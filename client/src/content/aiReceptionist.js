@@ -77,7 +77,7 @@ export const PACKAGES = [
 export const PRICING = `Pick a package by how many calls you get a day. One monthly price covers the receptionist and its call minutes, with no other accounts or phone bills to set up. If a busy month goes over, extra minutes are ${OVERAGE} each. Move up or down a package any month.`;
 
 export const INCLUDED =
-  "Every package includes crisis routing, call summaries, your CRM updated after every call, monthly call reviews and your same phone number. Setup is a one-time fee, the same as your package's monthly fee.";
+  "Every package includes crisis routing, call summaries, your CRM updated after every call, monthly call reviews and your same phone number. There is no separate setup fee: your first month's payment covers getting it set up.";
 
 export const OWNERSHIP =
   "What your receptionist learns from callers goes into a CRM under your own email, so that information is yours. The receptionist is yours for as long as your plan runs.";
