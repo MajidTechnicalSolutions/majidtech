@@ -1,10 +1,10 @@
 // The site's public address, for links in page metadata, the sitemap and share
-// images. Set NEXT_PUBLIC_SITE_URL once the domain points at Vercel.
+// images. NEXT_PUBLIC_SITE_URL in Vercel sets it; the fallback is the live domain.
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://majidtech.com");
+    : "https://www.majidtechnicalsolutions.com");
 
 export const SITE_NAME = "Majid Technical Solutions";
 export const SITE_DESCRIPTION =
