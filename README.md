@@ -15,6 +15,7 @@ In `client/`:
 | `npm run build` | Build for production (also checks every page renders) |
 | `npm start` | Serve the production build |
 | `npm run lint` | Lint with ESLint (Next.js core web vitals rules) |
+| `npm test` | Run the tests (Vitest, in `client/tests/`): the Project estimator's plan checks, routes and limits. Claude, Resend and Redis are replaced, so nothing is sent |
 
 Where things are:
 
@@ -31,7 +32,7 @@ Set these in Vercel (Project › Settings › Environment Variables), or in `cli
 | --- | --- |
 | `RESEND_API_KEY` | The contact form and Ask Mr. Majid's briefs. They are emailed to majidtechnicalsolutions@gmail.com through [Resend](https://resend.com), with Reply-To set to the visitor. Without it, they are only logged by the server. |
 | `ANTHROPIC_API_KEY` | Ask Mr. Majid and the Project estimator. Its answers come from Claude; the key stays on the server. Without it the chat says something went wrong. |
-| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Ask Mr. Majid's question limits, kept in Upstash Redis. Vercel sets both when you add Upstash from the project's Storage tab. Without them each server counts on its own, which is fine locally. |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Ask Mr. Majid's question limits, kept in Upstash Redis. Vercel sets both when you add Upstash from the project's Storage tab. Without them, or if Redis fails, each server counts on its own: fine locally, looser limits on the live site (look for "Visitor limits: Redis failed" in the Vercel logs). |
 | `NEXT_PUBLIC_SITE_URL` | Optional. The site's address in links, the sitemap and share images. Defaults to https://www.majidtechnicalsolutions.com. |
 | `MONGODB_URI` | The blog's posts, from the `blogposts` collection in the `majid-tech` MongoDB database. Without it the blog section shows no posts. |
 | `UNSPLASH_ACCESS_KEY` | The pictures shown with the blog posts, from an [Unsplash](https://unsplash.com/developers) collection. Without it the posts show without pictures. |
