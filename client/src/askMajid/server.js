@@ -19,7 +19,7 @@ export const claude = () => (anthropic ??= new Anthropic());
 // assistant and the project estimator (`plan`, `planSend`) can't be used as a
 // free chatbot. Counted in Upstash Redis (added
 // from Vercel's Storage tab, which sets KV_REST_API_URL and KV_REST_API_TOKEN).
-// Without it, for local development, each server keeps its own count.
+// Without it (local development), or when it fails, each server keeps its own count.
 const LIMITS = {
   question: { visitor: 20, site: 400 },
   brief: { visitor: 5, site: 60 },
@@ -49,9 +49,17 @@ const limiter = (name, max) =>
 export async function allow(kind, request) {
   const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
   const { visitor, site } = LIMITS[kind];
-  const check = (scope, key, max) =>
-    redis ? limiter(`${kind}:${scope}`, max).limit(key) : memoryLimit(`${kind}:${scope}:${key}`, max);
-  const [mine, all] = await Promise.all([check("visitor", ip, visitor), check("site", "all", site)]);
+  const count = (check) => Promise.all([check("visitor", ip, visitor), check("site", "all", site)]);
+  const inMemory = (scope, key, max) => memoryLimit(`${kind}:${scope}:${key}`, max);
+  const inRedis = (scope, key, max) => limiter(`${kind}:${scope}`, max).limit(key);
+
+  // If Redis is down or gone, keep answering visitors, with each server counting on its own.
+  const [mine, all] = await (redis
+    ? count(inRedis).catch((error) => {
+        console.error("Visitor limits: Redis failed, counting in memory:", error);
+        return count(inMemory);
+      })
+    : count(inMemory));
   return mine.success && all.success;
 }
 

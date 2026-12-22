@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Review PR: Project estimator: the estimator and Ask Mr. Majid keep working when the visitor-limit store (Upstash Redis) fails, instead of showing an error; limits are then counted on each server. Adds the site's first automated tests (`npm test`), covering the estimator.
 - Site address fallback: when no address is set, links, the sitemap and share images now use www.majidtechnicalsolutions.com (the live site) instead of the old majidtech.com.
 - Blog on Vercel, Heroku retired: the blog's posts and pictures now come from the site itself (/api/blog and /api/images, cached for an hour), so the old Heroku blog API and the server/ folder are gone. Needs MONGODB_URI and UNSPLASH_ACCESS_KEY in Vercel.
 - Clear the December security alerts: Next.js 16.5.1 (fixes for caching, image and cookie issues), newer cross-spawn and minimatch in the build tools, and the patched MongoDB driver (7.10) for the blog. No known security issues remain.
